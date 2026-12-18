@@ -1,0 +1,133 @@
+<head> 
+    <!DOCTYPE html>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type= "module" src="/static/js/script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<input type="file" id="file-input" style="display: none;" webkitdirectory directory multiple />
+<body>
+    <div class="main-container">
+        <canvas class="main-canvas" id="main-canvas"></canvas>
+        <h1 class="side-panel">
+
+            
+
+
+            <div class="side-mini">
+                AUDIOTUNE BY AMHIK JOHNSON
+            </div>
+            
+            <div class="side-title" id="mood-title">
+                #0
+            </div>
+
+             <div class="side-mini-two">
+                Local Audio Player
+            </div>
+
+            <div class="vinyl-container">
+                <svg class="vinyl-svg" viewBox="0 0 200 200">
+                <g class="spinning-disc" id="spinning-disc">
+                    <!-- yk damn well i didnt make the disc svgs myself -->
+                    <!-- outer disc -->
+                    <circle cx="100" cy="100" r="95" fill="#18181b" stroke="var(--secondary-color)" stroke-width="2" />
+                    
+                    <!-- grooves -->
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="rgb(from var(--grey-equivalent) r g b / var(--alpha))" stroke-width="1" stroke-dasharray="1 1"/>
+                    <circle cx="100" cy="100" r="65" fill="none" stroke="rgb(from var(--grey-equivalent) r g b / var(--alpha))" stroke-width="1" stroke-dasharray="2 3"/>
+                    <circle cx="100" cy="100" r="50" fill="none" stroke="rgb(from var(--grey-equivalent) r g b / var(--alpha))" stroke-width="1" stroke-dasharray="3 3"/>
+
+
+                    <!-- center label -->
+                    <circle cx="100" cy="100" r="32" fill="var(--secondary-color)" />
+                    <circle cx="100" cy="100" r="28" fill="none" stroke="var(--text-color)" stroke-width="1" stroke-dasharray="4 3" />
+
+                    <!-- hole -->
+                    <circle cx="100" cy="100" r="6" fill="var(--primary-color)" />
+                </g>
+                </svg>
+            </div>
+
+            <div class="side-song-title" id="side-song-title">
+                Song Bong
+            </div>
+
+            <div class="dotted_flex-container">
+                <artist class="artist-album" id="artist-name">
+                    Artist
+                </artist>
+                <album class="artist-album" id="album-name">
+                    Album
+                </album>
+            </div>
+
+            <div class="flex-container">
+                <pb class="padded_box_text" id="bpm-box">
+                    0 BPM
+                </pb>
+
+                
+            </div>
+        </h1>
+        <h1 class="main-panel" id="main-panel">
+
+            <template id="track-template">
+                <div class="track-body" id="track-body"> 
+                <div class="track-counter" id="track-counter">01</div>
+                <div class="track-info">
+                    <text class="roboto-text-track" id="track-name" style="font-size: 30px;user-select: none;">Songy Song</text>
+                    <text class="roboto-text-track-light" id="track-artist" style="font-size: 22px; font-weight: normal;user-select: none;">Artist Man</text>
+                </div>
+                </div>
+                </div>
+            </template>
+        </h1>
+    </div>
+
+    <div class="audio-control" id="audio-control"> 
+        <div class="pause-etc">
+            <div class="inner-pause-etc">
+                <svg xmlns="http://w3.org" class="library-btn" id="library-btn" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                    <path d="M12 10v6" />
+                    <path d="m9 13 3-3 3 3" />
+                </svg>
+                <svg class="next-icon" id="next-icon"  width="32" height="32" viewBox="0 0 24 24" fill="var(--text-color)" aria-hidden="true">
+                    <rect x="4" y="3" width="3" height="18" />
+                    <polygon points="20,3 8,12 20,21" />
+                </svg>
+
+                <span id="play-button" class="play-button">
+                    <svg id="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="var(--secondary-color)" aria-hidden="true">
+                        <polygon points="6,4 20,12 6,20">a</polygon>
+                    </svg>
+                    <svg id="pause-icon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="var(--secondary-color)" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                    </svg>
+                </span>
+                    <svg class="prev-icon" id="prev-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--text-color)" aria-hidden="true">
+                        <polygon points="4,3 16,12 4,21" />
+                        <rect x="17" y="3" width="3" height="18" />
+                    </svg>
+
+            </div>
+        </div>
+        
+        
+        <div class="progress-time"><span id="current-time" class="unselectable">00:00</span><div class="progress-container" id="progress-container"><div class="progress-bar" id="progress-bar"></div></div><span id="duration" class="unselectable">0:00</span></div>
+
+    </div>
+
+    <div id="audio-filler"></div>
+        
+</body>

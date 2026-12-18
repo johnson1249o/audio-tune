@@ -1,0 +1,6 @@
+flask
+flask-cors
+soundfile
+numpy
+librosa
+gunicorn
